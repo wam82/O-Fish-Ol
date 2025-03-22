@@ -10,7 +10,7 @@ public class CameraController : MonoBehaviour
     public float angle = 50f;
     public float yAngle = 5f;
     public Vector3 fishingPosition = new Vector3(12, 15, -6);
-    public Vector3 boatPosition = new Vector3(-10, 15, -6);
+    public Vector3 boatPosition = new Vector3(-6.5f, 15, -6);
     private bool fishingView;
     private bool isMoving;
     private float timer;
