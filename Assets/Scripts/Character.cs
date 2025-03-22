@@ -7,22 +7,25 @@ public class Character : MonoBehaviour
 {
     [Header("Character Settings")]
     [SerializeField] private float movementSpeed;
+    [SerializeField] private float rotationSpeed;
     
     [Header("Character Fields")]
     [SerializeField] private Transform cameraTransform;
     
     private CharacterController controller;
-    private Vector3 moveDirection = Vector3.zero;
+    private Animator animator;
     private Vector2 inputVector = Vector2.zero;
 
     public void SetInputVector(Vector2 inputVector)
     {
         this.inputVector = inputVector;
+        animator.SetBool("isWalking", inputVector.sqrMagnitude > 0.1f);
     }
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -41,17 +44,20 @@ public class Character : MonoBehaviour
         camRight.Normalize();
 
         // 2. Compute movement direction from input
-        moveDirection = camForward * inputVector.y + camRight * inputVector.x;
-        moveDirection *= movementSpeed;
+        Vector3 desiredDirection = camForward * inputVector.y + camRight * inputVector.x;;
             
         // 3. Rotate character to face movement direction
-        if (moveDirection.sqrMagnitude > 0.01f) // Prevent unwanted rotation when idle
+        if (desiredDirection.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f); // Smooth rotation
+            Quaternion targetRotation = Quaternion.LookRotation(desiredDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
         }
-
-        // 4. Move the character
-        controller.Move(moveDirection * Time.deltaTime);
     }
+    
+    private void OnAnimatorMove()
+    {
+        Vector3 movement = animator.deltaPosition * movementSpeed;
+        controller.Move(movement);
+    }
+
 }
