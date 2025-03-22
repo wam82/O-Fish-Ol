@@ -467,7 +467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baitPrefab: {fileID: 3184336673331685335, guid: 02164eb22b10eb04c9fa379d80da284f, type: 3}
-  rope: {fileID: 0}
+  ropePrefab: {fileID: 4023653443765546011, guid: 7b3dc4830a38c2742805dbb6b388d2bb, type: 3}
   rodTop: {fileID: 1434246621}
   initialForce: 10
   reelDuration: 4.3

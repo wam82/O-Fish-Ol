@@ -8,13 +8,14 @@ using UnityEngine.Serialization;
 public class BaitThrower : MonoBehaviour
 {
     public GameObject baitPrefab;
-    public GameObject rope; 
+    public GameObject ropePrefab; 
     public Transform rodTop;
     // public FishingString fishingString;
     public float initialForce;
     public float reelDuration = 4.3f;
     public bool isRopeBroken;
     private GameObject baitObject;
+    private GameObject ropeObject;
     private bool ready;
     public void Throw()
     {
@@ -29,7 +30,10 @@ public class BaitThrower : MonoBehaviour
         Quaternion baitRotation = transform.rotation;
         
         baitObject= Instantiate(baitPrefab, baitPosition, baitRotation);
-         
+        
+        ropeObject= Instantiate(ropePrefab, Vector3.zero, Quaternion.identity);
+        ropeObject.gameObject.GetComponent<FishingString>().m_bait = baitObject.transform;
+        ropeObject.gameObject.GetComponent<FishingString>().m_rod = rodTop;
         
         Rigidbody baitRigidBody = baitObject.GetComponent<Rigidbody>();
         if (baitRigidBody != null)
@@ -42,7 +46,8 @@ public class BaitThrower : MonoBehaviour
     {
         if (isRopeBroken)
         {
-            // baitObject.GetComponent<MeshRenderer>().enabled = false;
+            baitObject.GetComponent<MeshRenderer>().enabled = false;
+            StartCoroutine(ReelBrokenBait());
         }
         else
         {
@@ -55,6 +60,27 @@ public class BaitThrower : MonoBehaviour
 
             StartCoroutine(ReelBait());
         }
+    }
+
+    private IEnumerator ReelBrokenBait()
+    {
+        Vector3 startPosition = baitObject.transform.position;
+        Vector3 endPosition = rodTop.position;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < reelDuration)
+        {
+            float t = elapsedTime / reelDuration;
+            
+            baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        
+        baitObject.transform.position = endPosition;
+        yield return new WaitForSeconds(0.5f);
+        Destroy(ropeObject);
+        Destroy(baitObject);
     }
 
     private IEnumerator ReelBait()
