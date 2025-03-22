@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class Character : MonoBehaviour
 {
+    private static readonly int IsFishing = Animator.StringToHash("isFishing");
+    private static readonly int IsWalking = Animator.StringToHash("isWalking");
+
     [Header("Character Settings")]
     [SerializeField] private float movementSpeed;
     [SerializeField] private float rotationSpeed;
@@ -15,11 +18,22 @@ public class Character : MonoBehaviour
     private CharacterController controller;
     private Animator animator;
     private Vector2 inputVector = Vector2.zero;
+    private bool currentlyFishing = false;
 
+    public void ActivateFishing()
+    {
+        animator.SetBool(IsFishing, true);
+    }
+
+    public void DeactivateFishing()
+    {
+        animator.SetBool(IsFishing, false);
+    }
+    
     public void SetInputVector(Vector2 inputVector)
     {
         this.inputVector = inputVector;
-        animator.SetBool("isWalking", inputVector.sqrMagnitude > 0.1f);
+        animator.SetBool(IsWalking, inputVector.sqrMagnitude > 0.1f);
     }
 
     private void Awake()

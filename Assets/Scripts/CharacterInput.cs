@@ -17,6 +17,22 @@ public class CharacterInput : MonoBehaviour
         }
     }
 
+    public void OnFish(InputAction.CallbackContext context)
+    {
+        if (character != null)
+        {
+            character.ActivateFishing();
+        }
+    }
+
+    public void OnCancelFish(InputAction.CallbackContext context)
+    {
+        if (character != null)
+        {
+            character.DeactivateFishing();
+        }
+    }
+
     private void Awake()
     {
         input = GetComponent<PlayerInput>();
