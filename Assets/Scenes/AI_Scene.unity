@@ -1043,6 +1043,7 @@ GameObject:
   - component: {fileID: 1014179834}
   - component: {fileID: 1014179833}
   - component: {fileID: 1014179835}
+  - component: {fileID: 1014179836}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -1150,6 +1151,29 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!114 &1014179836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1014179832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec4c24658c8f6f47aa0c853d5530e92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cycleDuration: 30
+  dayColor: {r: 1, g: 0.95, b: 0.84, a: 1}
+  nightColor: {r: 0.2, g: 0.2, b: 0.5, a: 1}
+  dayIntensity: 1
+  nightIntensity: 0.5
+  sunAngle: 45
+  sunLight: {fileID: 0}
+  moonLight: {fileID: 0}
+  k: 7
+  a: 0
+  pulseFrequency: 1
 --- !u!1 &1122440833
 GameObject:
   m_ObjectHideFlags: 0
