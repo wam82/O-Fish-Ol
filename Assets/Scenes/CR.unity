@@ -407,13 +407,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 263450210}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.38268343, y: 0, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 15, z: -25}
+  m_LocalRotation: {x: 0.27059805, y: -0.6532815, z: 0.27059805, w: 0.6532815}
+  m_LocalPosition: {x: 35, y: 15, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 45, y: -90, z: 0}
 --- !u!1001 &2450660176081160522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -482,6 +482,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2450660176081160531}
+    - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2450660176081160536}
   m_SourcePrefab: {fileID: 100100000, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
 --- !u!1 &2450660176081160523 stripped
 GameObject:
@@ -555,11 +558,37 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 9032ef31-318d-42f1-bb2c-b7f596d62d66
     m_ActionName: Boat/Move[/XInputControllerWindows/leftStick]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2450660176081160536}
+        m_TargetAssemblyTypeName: FishingRod, Assembly-CSharp
+        m_MethodName: OnTilt
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: d37c753b-c1b5-4a06-95fc-b1d89324fda2
+    m_ActionName: Boat/TiltLeft[/XInputControllerWindows/rightStick/left]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Boat
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!4 &2450660176081160527 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3158648604887348162, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
+  m_PrefabInstance: {fileID: 2450660176081160522}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2450660176081160528 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1532478263829629577, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
+  m_PrefabInstance: {fileID: 2450660176081160522}
+  m_PrefabAsset: {fileID: 0}
 --- !u!143 &2450660176081160531
 CharacterController:
   m_ObjectHideFlags: 0
@@ -586,6 +615,22 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2450660176081160536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2450660176081160523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62edb04cdc20def4ba750c7b8afc2d03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxRotateAngle: 45
+  input: {fileID: 2450660176081160526}
+  fishingRod: {fileID: 2450660176081160528}
+  pivotPoint: {fileID: 2450660176081160527}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
