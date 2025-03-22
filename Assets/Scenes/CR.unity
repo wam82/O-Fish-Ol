@@ -414,7 +414,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 45, y: -90, z: 0}
---- !u!1001 &2450660176081160522
+--- !u!1001 &656736262
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -472,44 +472,71 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2450660176081160526}
+      addedObject: {fileID: 656736269}
     - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2450660176081160525}
+      addedObject: {fileID: 656736268}
     - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2450660176081160524}
+      addedObject: {fileID: 656736267}
     - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2450660176081160531}
+      addedObject: {fileID: 656736266}
     - targetCorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2450660176081160536}
+      addedObject: {fileID: 656736274}
   m_SourcePrefab: {fileID: 100100000, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
---- !u!1 &2450660176081160523 stripped
+--- !u!1 &656736263 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9071043970240822151, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
-  m_PrefabInstance: {fileID: 2450660176081160522}
+  m_PrefabInstance: {fileID: 656736262}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2450660176081160524
+--- !u!4 &656736264 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3158648604887348162, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
+  m_PrefabInstance: {fileID: 656736262}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &656736265 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1532478263829629577, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
+  m_PrefabInstance: {fileID: 656736262}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &656736266
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2450660176081160523}
+  m_GameObject: {fileID: 656736263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62edb04cdc20def4ba750c7b8afc2d03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxTiltAngle: 45
+  maxUpAngle: 20
+  input: {fileID: 656736269}
+  fishingRod: {fileID: 656736265}
+  pivotPoint: {fileID: 656736264}
+--- !u!114 &656736267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656736263}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 348c3ba9bae8871438accd2e73417359, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2450660176081160525
+--- !u!114 &656736268
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2450660176081160523}
+  m_GameObject: {fileID: 656736263}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26bf9566a38f82c429e3ceed63b42cb2, type: 3}
@@ -517,13 +544,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   movementSpeed: 5
   cameraTransform: {fileID: 263450213}
---- !u!114 &2450660176081160526
+--- !u!114 &656736269
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2450660176081160523}
+  m_GameObject: {fileID: 656736263}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
@@ -544,7 +571,7 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2450660176081160524}
+      - m_Target: {fileID: 656736267}
         m_TargetAssemblyTypeName: CharacterInput, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
@@ -557,10 +584,10 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
     m_ActionId: 9032ef31-318d-42f1-bb2c-b7f596d62d66
-    m_ActionName: Boat/Move[/XInputControllerWindows/leftStick]
+    m_ActionName: Boat/Move
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2450660176081160536}
+      - m_Target: {fileID: 656736266}
         m_TargetAssemblyTypeName: FishingRod, Assembly-CSharp
         m_MethodName: OnTilt
         m_Mode: 0
@@ -573,29 +600,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
     m_ActionId: d37c753b-c1b5-4a06-95fc-b1d89324fda2
-    m_ActionName: Boat/TiltLeft[/XInputControllerWindows/rightStick/left]
+    m_ActionName: Boat/TiltLeft
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Boat
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!4 &2450660176081160527 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3158648604887348162, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
-  m_PrefabInstance: {fileID: 2450660176081160522}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &2450660176081160528 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1532478263829629577, guid: 1c5719a770e8e714ab48c08fb78dea35, type: 3}
-  m_PrefabInstance: {fileID: 2450660176081160522}
-  m_PrefabAsset: {fileID: 0}
---- !u!143 &2450660176081160531
+--- !u!143 &656736274
 CharacterController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2450660176081160523}
+  m_GameObject: {fileID: 656736263}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -615,22 +632,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2450660176081160536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2450660176081160523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62edb04cdc20def4ba750c7b8afc2d03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxRotateAngle: 45
-  input: {fileID: 2450660176081160526}
-  fishingRod: {fileID: 2450660176081160528}
-  pivotPoint: {fileID: 2450660176081160527}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -638,4 +639,4 @@ SceneRoots:
   - {fileID: 263450213}
   - {fileID: 145040586}
   - {fileID: 193696743}
-  - {fileID: 2450660176081160522}
+  - {fileID: 656736262}
