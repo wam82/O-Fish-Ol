@@ -41,16 +41,16 @@ public class FishingString : MonoBehaviour
         }
         int times = 10;
         while (times-- != 0)
-        for (int i = 0; i < m_points.Count - 1; i++) 
-        {
-            float damp = m_isStiff ? 1 : Mathf.Lerp(1.0f, 0.0f, i / (float)(m_maxPoints - 1));
-            Vector3 diff = m_points[i+1] - m_points[i];
-            float stretch = diff.magnitude - m_segmentLength;
-            Vector3 force = diff.normalized * (stretch * m_springConstant);
-            force -= damp * m_rigidBait.mass * Physics.gravity;
-            m_points[i] += force * Time.deltaTime;
-            m_points[i+1] -= force * Time.deltaTime;
-        }
+            for (int i = 0; i < m_points.Count - 1; i++) 
+            {
+                float damp = m_isStiff ? 1 : Mathf.Lerp(1.0f, 0.0f, i / (float)(m_maxPoints - 1));
+                Vector3 diff = m_points[i+1] - m_points[i];
+                float stretch = diff.magnitude - m_segmentLength;
+                Vector3 force = diff.normalized * (stretch * m_springConstant);
+                force -= damp * m_rigidBait.mass * Physics.gravity;
+                m_points[i] += force * Time.deltaTime;
+                m_points[i+1] -= force * Time.deltaTime;
+            }
         m_points[0] = m_rod.position;
         m_points[^1] = m_bait.position;
         m_renderer.SetPositions(m_points.ToArray());

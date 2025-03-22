@@ -7,3 +7,4 @@ EditorBuildSettings:
   m_Scenes: []
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 8305369e87a346d48b060d89120f4db4, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: a4ae941ae9fa0854c92b4a145e96cc92, type: 3}

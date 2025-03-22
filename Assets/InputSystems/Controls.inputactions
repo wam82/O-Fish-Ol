@@ -15,13 +15,40 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "TiltLeft",
+                    "name": "Tilt",
                     "type": "Value",
                     "id": "d37c753b-c1b5-4a06-95fc-b1d89324fda2",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "TriggerFishing",
+                    "type": "Button",
+                    "id": "f7ba1b70-cdaa-443c-b047-e3e4ee3f267d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CancelFishing",
+                    "type": "Button",
+                    "id": "1f2e3b60-9163-4972-add7-05771adac25f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ReelFish",
+                    "type": "Button",
+                    "id": "001a1a1a-8d0f-4a99-a0f9-f39ab3a9ae3d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -43,7 +70,40 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "TiltLeft",
+                    "action": "Tilt",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cf02edcd-d486-4c8b-9ea9-ed85d98b7573",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "TriggerFishing",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "644bfd40-9c35-4c88-8f2e-b6318607a98c",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "CancelFishing",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4664c476-b89f-4e7f-9284-a739fa4b60af",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "ReelFish",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
