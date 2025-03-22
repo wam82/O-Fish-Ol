@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Fish
   - Boat
+  - Floor
   layers:
   - Default
   - TransparentFX

@@ -51,7 +51,6 @@ public class FishingString : MonoBehaviour
             m_isStiff = !m_isStiff;
             Debug.Log(m_isStiff ? "Stiff" : "Loose");
         }
-
         if (m_isStiff) {
             RenderStiff();
         } else {
