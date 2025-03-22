@@ -7,6 +7,8 @@ public class Character : MonoBehaviour
 {
     private static readonly int IsFishing = Animator.StringToHash("isFishing");
     private static readonly int IsWalking = Animator.StringToHash("isWalking");
+    private static readonly int Cast = Animator.StringToHash("Cast");
+    private static readonly int Reel = Animator.StringToHash("Reel");
 
     [Header("Character Settings")]
     [SerializeField] private float movementSpeed;
@@ -18,7 +20,16 @@ public class Character : MonoBehaviour
     private CharacterController controller;
     private Animator animator;
     private Vector2 inputVector = Vector2.zero;
-    private bool currentlyFishing = false;
+
+    public void ReelIn()
+    {
+        animator.SetTrigger(Reel);
+    }
+    
+    public void ThrowBait()
+    {
+        animator.SetTrigger(Cast);
+    }
 
     public void ActivateFishing()
     {

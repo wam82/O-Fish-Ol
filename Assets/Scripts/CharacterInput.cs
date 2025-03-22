@@ -8,6 +8,8 @@ public class CharacterInput : MonoBehaviour
 {
     private PlayerInput input;
     private Character character;
+    private bool currentlyFishing = false;
+    private bool lineCasted = false;
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -17,11 +19,33 @@ public class CharacterInput : MonoBehaviour
         }
     }
 
+    public void OnReel(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (character != null && currentlyFishing && lineCasted)
+            {
+                character.ReelIn();
+                lineCasted = false;
+            }
+        }
+    }
+
     public void OnFish(InputAction.CallbackContext context)
     {
-        if (character != null)
+        if (context.performed)
         {
-            character.ActivateFishing();
+            if (character != null && currentlyFishing && !lineCasted)
+            {
+                character.ThrowBait();
+                lineCasted = true;
+            }
+            
+            if (character != null && !currentlyFishing)
+            {
+                character.ActivateFishing();
+                currentlyFishing = true;
+            }
         }
     }
 
@@ -30,6 +54,7 @@ public class CharacterInput : MonoBehaviour
         if (character != null)
         {
             character.DeactivateFishing();
+            currentlyFishing = false;
         }
     }
 
