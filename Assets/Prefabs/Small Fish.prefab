@@ -166,7 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wanderAngle: 60
   wanderInterval: 1
-  roamRadius: 20
+  roamRadius: 12
   roamCentre: {x: 16, y: 0, z: 0}
 --- !u!1001 &3429079037142998643
 PrefabInstance:
