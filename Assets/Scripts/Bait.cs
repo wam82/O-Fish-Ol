@@ -17,7 +17,7 @@ public class Bait : MonoBehaviour
     
     // Phase offset so that the bobbing starts at the object's current position.
     private float phaseOffset;
-    private bool canBob = false;
+    public bool canBob = false;
     private void OnCollisionEnter(Collision other)
     {
         if (other.transform.CompareTag("Floor"))

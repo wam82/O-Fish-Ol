@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,9 +8,8 @@ public class BaitThrower : MonoBehaviour
 {
     public GameObject bait;
     public Transform rodTop;
-    public Transform player;
+    // public FishingString fishingString;
     public float initialForce;
-
     public void Throw()
     {
         // Debug.Log(initialForce);
@@ -25,6 +25,7 @@ public class BaitThrower : MonoBehaviour
         
         bait.SetActive(true);
         
+        
         Rigidbody baitRigidBody = bait.GetComponent<Rigidbody>();
         if (baitRigidBody != null)
         {
@@ -33,4 +34,5 @@ public class BaitThrower : MonoBehaviour
             baitRigidBody.AddForce(transform.forward * initialForce, ForceMode.Impulse);
         }
     }
+    
 }
