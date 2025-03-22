@@ -9,14 +9,9 @@ public class FishingString : MonoBehaviour
     [SerializeField] 
     private Transform m_rod, m_bait;
 
-    [SerializeField]
-    private Rigidbody m_rigidBait;
-
     private LineRenderer m_renderer;
-    private int m_maxPoints = 24;
+    private int m_segments = 20;
     private List<Vector3> m_points;
-    private readonly float m_springConstant = 30f;
-    private readonly float m_segmentLength = 0.2f;
 
     private bool m_isStiff = false;
 
@@ -24,13 +19,30 @@ public class FishingString : MonoBehaviour
     void Start()
     {
         m_renderer = GetComponent<LineRenderer>();
-        m_points = new List<Vector3>();
-        for (int i = 0; i < m_maxPoints; i++) {
-            m_points.Add(
-                Vector3.Lerp(m_rod.position, m_bait.position, i / (float)(m_maxPoints - 1))
-            );
+    }
+
+    void RenderStiff() {
+        m_renderer.positionCount = 2;
+        m_renderer.SetPosition(0, m_rod.transform.position);
+        m_renderer.SetPosition(1, m_bait.transform.position);
+    }    
+    
+    void RenderLoose() {
+        m_renderer.positionCount = m_segments;
+        Vector3 start = m_rod.position;
+        Vector3 end = m_bait.position;
+        Vector3 diff = end - start;
+
+        for (int i = 0; i < m_segments; i++) {
+            float t = i / (float)(m_segments - 1);
+
+            float x = Mathf.Lerp(start.x, end.x, t);
+            float z = Mathf.Lerp(start.z, end.z, t);
+
+            float y = start.y + Mathf.Log10(1 + 9 * t) * diff.y;
+
+            m_renderer.SetPosition(i, new Vector3(x, y, z));
         }
-        m_renderer.positionCount = m_maxPoints;
     }
 
     void Update()
@@ -39,21 +51,11 @@ public class FishingString : MonoBehaviour
             m_isStiff = !m_isStiff;
             Debug.Log(m_isStiff ? "Stiff" : "Loose");
         }
-        int times = 10;
-        while (times-- != 0)
-            for (int i = 0; i < m_points.Count - 1; i++) 
-            {
-                float damp = m_isStiff ? 1 : Mathf.Lerp(1.0f, 0.0f, i / (float)(m_maxPoints - 1));
-                Vector3 diff = m_points[i+1] - m_points[i];
-                float stretch = diff.magnitude - m_segmentLength;
-                Vector3 force = diff.normalized * (stretch * m_springConstant);
-                force -= damp * m_rigidBait.mass * Physics.gravity;
-                m_points[i] += force * Time.deltaTime;
-                m_points[i+1] -= force * Time.deltaTime;
-            }
-        m_points[0] = m_rod.position;
-        m_points[^1] = m_bait.position;
-        m_renderer.SetPositions(m_points.ToArray());
+        if (m_isStiff) {
+            RenderStiff();
+        } else {
+            RenderLoose();
+        }
     }
 
 }
