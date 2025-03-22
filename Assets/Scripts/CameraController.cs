@@ -20,6 +20,8 @@ public class CameraController : MonoBehaviour
         isMoving = false;
         transform.position = fishingPosition;
         transform.rotation = Quaternion.Euler(angle, yAngle, 0);
+        // Mini cinematic :p
+        MoveCamera();
     }
 
     void Update() {
