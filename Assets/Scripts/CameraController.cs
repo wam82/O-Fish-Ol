@@ -1,0 +1,55 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class CameraController : MonoBehaviour
+{
+    public bool debug;
+    public float moveTime = 1.5f;
+    public float angle = 50f;
+    public float yAngle = 15f;
+    public Vector3 fishingPosition = new Vector3(8, 15, -6);
+    public Vector3 boatPosition = new Vector3(-10, 15, -6);
+    private bool fishingView;
+    private bool isMoving;
+    private float timer;
+
+    void Start() {
+        fishingView = true;
+        isMoving = false;
+        transform.rotation = Quaternion.Euler(angle, 15, 0);
+    }
+
+    void Update() {
+        if(debug && Input.GetKey(KeyCode.M)) {
+            MoveCamera();
+        }
+        if(isMoving) {
+            timer += Time.deltaTime;
+
+            float t = Mathf.Sin(timer / moveTime * Mathf.PI * 0.5f);
+            if(fishingView) {
+                transform.position = Vector3.Lerp(fishingPosition, boatPosition, t);
+                transform.rotation = Quaternion.Euler(50f, Mathf.Lerp(yAngle, 0f, t), 0f);
+            }
+            else {
+                transform.position = Vector3.Lerp(boatPosition, fishingPosition, t);
+                transform.rotation = Quaternion.Euler(50f, Mathf.Lerp(0f, yAngle, t), 0f);
+            }
+
+            if(timer >= moveTime) {
+                transform.position = fishingView ? boatPosition : fishingPosition;
+                fishingView = !fishingView;
+                isMoving = false;
+            }
+        }
+    }
+
+    public void MoveCamera() {
+        if(!isMoving) {
+            isMoving = true;
+            timer = 0;
+        }
+    }
+}
