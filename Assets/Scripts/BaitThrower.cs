@@ -3,36 +3,108 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 
 public class BaitThrower : MonoBehaviour
 {
-    public GameObject bait;
+    public GameObject baitPrefab;
+    public GameObject ropePrefab; 
     public Transform rodTop;
     // public FishingString fishingString;
     public float initialForce;
+    public float reelDuration = 4.3f;
+    public bool isRopeBroken;
+    private GameObject baitObject;
+    private GameObject ropeObject;
+    private bool ready;
     public void Throw()
     {
         // Debug.Log(initialForce);
-        if (bait == null || rodTop == null)
+        if (baitPrefab == null || rodTop == null)
         {
             Debug.LogWarning("Bait or spawn point is null");
             return;
         }
         
-        bait.transform.position = rodTop.position;
-        bait.transform.rotation = Quaternion.identity;
-        // bait.transform.localScale = new Vector3(.5f,.5f,.5f);
+        Vector3 baitPosition = rodTop.position;
+        Quaternion baitRotation = transform.rotation;
         
-        bait.SetActive(true);
+        baitObject= Instantiate(baitPrefab, baitPosition, baitRotation);
         
+        ropeObject= Instantiate(ropePrefab, Vector3.zero, Quaternion.identity);
+        ropeObject.gameObject.GetComponent<FishingString>().m_bait = baitObject.transform;
+        ropeObject.gameObject.GetComponent<FishingString>().m_rod = rodTop;
         
-        Rigidbody baitRigidBody = bait.GetComponent<Rigidbody>();
+        Rigidbody baitRigidBody = baitObject.GetComponent<Rigidbody>();
         if (baitRigidBody != null)
         {
-            baitRigidBody.velocity = Vector3.zero;
-            baitRigidBody.angularVelocity = Vector3.zero;
             baitRigidBody.AddForce(transform.forward * initialForce, ForceMode.Impulse);
         }
     }
+
+    public void Reel()
+    {
+        if (isRopeBroken)
+        {
+            baitObject.GetComponent<MeshRenderer>().enabled = false;
+            StartCoroutine(ReelBrokenBait());
+        }
+        else
+        {
+            Vector3 baitPosition = baitObject.transform.position;
+            Quaternion baitRotation = baitObject.transform.rotation;
+            
+            Destroy(baitObject);
+            
+            baitObject = Instantiate(baitPrefab, baitPosition, baitRotation);
+
+            StartCoroutine(ReelBait());
+        }
+    }
+
+    private IEnumerator ReelBrokenBait()
+    {
+        Vector3 startPosition = baitObject.transform.position;
+        Vector3 endPosition = rodTop.position;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < reelDuration)
+        {
+            float t = elapsedTime / reelDuration;
+            
+            baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        
+        baitObject.transform.position = endPosition;
+        yield return new WaitForSeconds(0.5f);
+        Destroy(ropeObject);
+        Destroy(baitObject);
+    }
+
+    private IEnumerator ReelBait()
+    {
+        Vector3 startPosition = baitObject.transform.position;
+        Vector3 endPosition = rodTop.position;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < reelDuration)
+        {
+            float t = elapsedTime / reelDuration;
+            
+            baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        
+        baitObject.transform.position = endPosition;
+        yield return new WaitForSeconds(0.5f);
+        Destroy(baitObject);
+    }
     
+    private void Awake()
+    {
+        ReelBehaviour.ActionB += Reel;
+    }
 }

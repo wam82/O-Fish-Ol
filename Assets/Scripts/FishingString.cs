@@ -7,7 +7,7 @@ using UnityEngine.Rendering;
 public class FishingString : MonoBehaviour
 {
     [SerializeField] 
-    private Transform m_rod, m_bait;
+    public Transform m_rod, m_bait;
 
     private LineRenderer m_renderer;
     private int m_segments = 20;
