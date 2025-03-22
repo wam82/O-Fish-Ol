@@ -320,25 +320,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1432225200 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8178925221486602339, guid: 90eeaec1bed69384abd1f52e85328045, type: 3}
-  m_PrefabInstance: {fileID: 7580368034042461590}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1432225205
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1432225200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4edba5011b83434488b48e50f4c6578, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  groot: {fileID: 5477215663654330085, guid: 047c60434a707674ca6e7b111804584d, type: 3}
-  pos: {fileID: 0}
 --- !u!1 &1546892274
 GameObject:
   m_ObjectHideFlags: 0
@@ -955,10 +936,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8178925221486602339, guid: 90eeaec1bed69384abd1f52e85328045, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1432225205}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 90eeaec1bed69384abd1f52e85328045, type: 3}
 --- !u!54 &7656705306800207948
 Rigidbody:
