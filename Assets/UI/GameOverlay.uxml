@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/whatever.uss?fileID=7433441132597879392&amp;guid=0f8487fdc1e4d304ea83b2f80ee5904f&amp;type=3#whatever" />
+    <ui:VisualElement style="flex-grow: 1; position: relative;">
+        <ui:VisualElement style="flex-grow: 1; top: auto; width: 25%; justify-content: center; align-self: center;">
+            <ui:Button text="Play" parse-escape-sequences="true" display-tooltip-when-elided="true" name="play" />
+            <ui:Button text="Exit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="exit" style="margin-top: 6px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
