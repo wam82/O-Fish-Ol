@@ -22,6 +22,10 @@ public class Character : MonoBehaviour
     private Vector2 inputVector = Vector2.zero;
     private bool currentlyFishing = false;
 
+    public bool IsAnimationComplete(string animationName)
+    {
+        return animator.GetCurrentAnimatorStateInfo(0).IsName(animationName);
+    }
     public void SetFishingState(bool fishingState)
     {
         currentlyFishing = fishingState;

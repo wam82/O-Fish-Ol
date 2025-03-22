@@ -8,6 +8,7 @@ public class CharacterInput : MonoBehaviour
 {
     private PlayerInput input;
     private Character character;
+    private FishingRod fishingRod;
     private bool currentlyFishing = false;
     private bool lineCasted = false;
 
@@ -27,6 +28,7 @@ public class CharacterInput : MonoBehaviour
             {
                 character.ReelIn();
                 lineCasted = false;
+                // fishingRod.SetFishingState(lineCasted);
             }
         }
     }
@@ -39,6 +41,7 @@ public class CharacterInput : MonoBehaviour
             {
                 character.ThrowBait();
                 lineCasted = true;
+                // fishingRod.SetFishingState(lineCasted);
             }
             
             if (character != null && !currentlyFishing)
@@ -64,5 +67,6 @@ public class CharacterInput : MonoBehaviour
     {
         input = GetComponent<PlayerInput>();
         character = GetComponent<Character>();
+        fishingRod = GetComponent<FishingRod>();
     }
 }
