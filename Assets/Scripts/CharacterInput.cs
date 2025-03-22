@@ -45,6 +45,7 @@ public class CharacterInput : MonoBehaviour
             {
                 character.ActivateFishing();
                 currentlyFishing = true;
+                character.SetFishingState(currentlyFishing);
             }
         }
     }
@@ -55,6 +56,7 @@ public class CharacterInput : MonoBehaviour
         {
             character.DeactivateFishing();
             currentlyFishing = false;
+            character.SetFishingState(currentlyFishing);
         }
     }
 

@@ -20,6 +20,12 @@ public class Character : MonoBehaviour
     private CharacterController controller;
     private Animator animator;
     private Vector2 inputVector = Vector2.zero;
+    private bool currentlyFishing = false;
+
+    public void SetFishingState(bool fishingState)
+    {
+        currentlyFishing = fishingState;
+    }
 
     public void ReelIn()
     {
@@ -58,7 +64,12 @@ public class Character : MonoBehaviour
         if (cameraTransform == null)
         {
             return;
-        } 
+        }
+
+        if (currentlyFishing)
+        {
+            return;
+        }
 
         // 1. Get camera's forward and right, ignoring vertical component
         Vector3 camForward = cameraTransform.forward;
