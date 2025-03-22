@@ -20,18 +20,19 @@ public class Avoid : AIMovement {
 
             Vector3 closestPoint = obstacleCollider.ClosestPoint(agent.transform.position);
             Vector3 directionToObstacle = closestPoint - agent.transform.position;
+            float distanceSquared = directionToObstacle.sqrMagnitude;
 
-
-            if (directionToObstacle.sqrMagnitude < avoidDistanceSquared) {
+            // if (distanceSquared < avoidDistanceSquared && distanceSquared > 1.5f) {
                 
-                Vector3 perpendicularDirection = Vector3.Cross(directionToObstacle, Vector3.up).normalized;
-                if (Vector3.Dot(perpendicularDirection, agent.transform.forward) < 0) {
-                    perpendicularDirection *= -1;
-                }
-                if (directionToObstacle.sqrMagnitude < 1f) {
-                    perpendicularDirection *= 10;
-                }
-                avoidanceForce += perpendicularDirection / (directionToObstacle.sqrMagnitude + 0.01f) * agent.maxSpeed;
+            //     Vector3 perpendicularDirection = Vector3.Cross(directionToObstacle, Vector3.up).normalized;
+            //     if (Vector3.Dot(perpendicularDirection, agent.transform.forward) < 0) {
+            //         perpendicularDirection *= -1;
+            //     }
+            //     avoidanceForce += perpendicularDirection / (directionToObstacle.sqrMagnitude + 0.01f) * agent.maxSpeed;
+            // }
+
+            if (distanceSquared <= avoidDistanceSquared && distanceSquared > 0) {
+                avoidanceForce += -directionToObstacle.normalized / distanceSquared;
             }
         }
 

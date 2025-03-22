@@ -7,9 +7,6 @@ public class LookWhereYouAreGoing : AIMovement
         var output = base.GetSteering(agent);
         Quaternion angular = output.angular;
 
-        if (agent.Velocity == Vector3.zero) 
-            angular = output.angular;
-
         if (agent.Velocity != Vector3.zero)
             angular = Quaternion.LookRotation(agent.Velocity);
 

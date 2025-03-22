@@ -12,7 +12,7 @@ public class FishAgent : MonoBehaviour
     [HideInInspector] public List<Transform> obstacles = new List<Transform>();
 
     void Start() {
-
+        PopulateObstacles();
     }
 
     void Update() {
@@ -25,7 +25,7 @@ public class FishAgent : MonoBehaviour
         Quaternion rotation;
         GetsteeringSum(out steeringForceSum, out rotation);
         steeringForceSum.y = 0;
-        rotation = new Quaternion(0, rotation.y, 0, rotation.w);
+        //rotation = new Quaternion(0, rotation.y, 0, rotation.w);
         Velocity += steeringForceSum * Time.deltaTime;
         Velocity = Vector3.ClampMagnitude(Velocity, maxSpeed);
         transform.position += Velocity * Time.deltaTime;
@@ -62,5 +62,6 @@ public class FishAgent : MonoBehaviour
         foreach (GameObject obj in obstacleObjects) {
             obstacles.Add(obj.transform);
         }
+
     }
 }

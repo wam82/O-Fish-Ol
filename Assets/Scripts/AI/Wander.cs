@@ -37,10 +37,10 @@ public class Wander : AIMovement
             Vector3 front = agent.transform.position + lastMovement;
             Vector3 destination = front + direction.normalized;
 
-            // if (Vector3.Distance(destination, roamCentre) > roamRadius) {
-            //     direction = (roamCentre - agent.transform.position).normalized;
-            //     destination = agent.transform.position + direction * agent.maxSpeed;
-            // }
+            if (Vector3.Distance(destination, roamCentre) > roamRadius) {
+                direction = (roamCentre - agent.transform.position).normalized;
+                destination = agent.transform.position + direction * agent.maxSpeed;
+            }
 
             desiredVelocity = destination - agent.transform.position;
             desiredVelocity = desiredVelocity.normalized * agent.maxSpeed;
