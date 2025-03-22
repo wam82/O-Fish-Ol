@@ -57,6 +57,7 @@ public class BaitThrower : MonoBehaviour
             Destroy(baitObject);
             
             baitObject = Instantiate(baitPrefab, baitPosition, baitRotation);
+            ropeObject.gameObject.GetComponent<FishingString>().m_bait = baitObject.transform;
 
             StartCoroutine(ReelBait());
         }
@@ -100,6 +101,7 @@ public class BaitThrower : MonoBehaviour
         
         baitObject.transform.position = endPosition;
         yield return new WaitForSeconds(0.5f);
+        Destroy(ropeObject);
         Destroy(baitObject);
     }
     
