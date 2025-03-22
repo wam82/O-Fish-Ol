@@ -8,8 +8,8 @@ public class CameraController : MonoBehaviour
     public bool debug;
     public float moveTime = 1.5f;
     public float angle = 50f;
-    public float yAngle = 15f;
-    public Vector3 fishingPosition = new Vector3(8, 15, -6);
+    public float yAngle = 5f;
+    public Vector3 fishingPosition = new Vector3(12, 15, -6);
     public Vector3 boatPosition = new Vector3(-10, 15, -6);
     private bool fishingView;
     private bool isMoving;
@@ -18,7 +18,8 @@ public class CameraController : MonoBehaviour
     void Start() {
         fishingView = true;
         isMoving = false;
-        transform.rotation = Quaternion.Euler(angle, 15, 0);
+        transform.position = fishingPosition;
+        transform.rotation = Quaternion.Euler(angle, yAngle, 0);
     }
 
     void Update() {
