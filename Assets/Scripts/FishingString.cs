@@ -47,10 +47,6 @@ public class FishingString : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space)) {
-            m_isStiff = !m_isStiff;
-            Debug.Log(m_isStiff ? "Stiff" : "Loose");
-        }
         if (m_isStiff) {
             RenderStiff();
         } else {
