@@ -3843,13 +3843,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1262510135}
   - component: {fileID: 1262510134}
+  - component: {fileID: 1262510136}
   m_Layer: 5
   m_Name: BaitShopOverlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1262510134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3881,6 +3882,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1262510136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262510133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3550f5ff8a5e17a4abc0c01c4444cd60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  input: {fileID: 664224618}
 --- !u!1 &1330338149
 GameObject:
   m_ObjectHideFlags: 0

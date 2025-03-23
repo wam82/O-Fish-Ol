@@ -14,6 +14,7 @@ public class BaitShopController : MonoBehaviour
     private Button buyFirst;
     private Button buySecond;
     private Button buyThird;
+    private Button exit;
     private int selectedIndex = -1;
     private Button[] buyButtons;
 
@@ -24,11 +25,14 @@ public class BaitShopController : MonoBehaviour
         buySecond = _document.rootVisualElement.Q<Button>("BuyObject2");
         buyThird = _document.rootVisualElement.Q<Button>("BuyObject3");
         
-        buyButtons = new Button[] { buyFirst, buySecond, buyThird };
+        exit = _document.rootVisualElement.Q<Button>("Exit");
+        
+        buyButtons = new Button[] { buyFirst, buySecond, buyThird, exit };
 
         buyFirst.clicked += OnBuyFirst;
         buySecond.clicked += OnBuySecond;
         buyThird.clicked += OnBuyThird;
+        exit.clicked += OnExit;
         
         input.actions.FindActionMap("UI").Enable();
         input.actions["Navigate"].performed += OnNavigate;
@@ -75,6 +79,10 @@ public class BaitShopController : MonoBehaviour
         {
             OnBuyThird();
         }
+        else if (selectedIndex == 3)
+        {
+            OnExit();
+        }
     }
     private void OnBuyFirst()
     {
@@ -89,5 +97,14 @@ public class BaitShopController : MonoBehaviour
     private void OnBuyThird()
     {
         Debug.Log("BuyThird");
+    }
+
+    private void OnExit()
+    {
+        selectedIndex = -1;
+        _document.gameObject.SetActive(false);
+        Debug.Log(input.actions.FindActionMap("Boat").enabled);
+        input.actions.FindActionMap("Boat").Enable();
+        Debug.Log(input.actions.FindActionMap("Boat").enabled);
     }
 }
