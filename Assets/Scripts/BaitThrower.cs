@@ -67,6 +67,7 @@ public class BaitThrower : MonoBehaviour
 
     private IEnumerator ReelBrokenBait()
     {
+        GameLogic.Instance.EscapeLoop();
         Vector3 startPosition = baitObject.transform.position;
         Vector3 endPosition = rodTop.position;
         float elapsedTime = 0f;
@@ -88,6 +89,7 @@ public class BaitThrower : MonoBehaviour
 
     private IEnumerator ReelBait()
     {
+        GameLogic.Instance.EscapeLoop();
         Vector3 startPosition = baitObject.transform.position;
         Vector3 endPosition = rodTop.position;
         float elapsedTime = 0f;
