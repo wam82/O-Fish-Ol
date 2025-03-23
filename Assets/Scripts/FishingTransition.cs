@@ -24,6 +24,7 @@ public class FishingTransition : MonoBehaviour
         void OnTriggerEnter(Collider other)
     {      
         if (other.transform.CompareTag("Player")) {
+            GameLogic.Instance.AllowFishing();
             m_cam.MoveCamera();
         }
     }
@@ -31,6 +32,7 @@ public class FishingTransition : MonoBehaviour
     void OnTriggerExit(Collider other)
     {      
         if (other.transform.CompareTag("Player")) {
+            GameLogic.Instance.DisallowFishing();
             m_cam.MoveCamera();
         }
     }

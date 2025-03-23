@@ -3675,7 +3675,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3631680624348324984, guid: a9a42655d82246e47bbeef78853c8434, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1244
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3631680624348324984, guid: a9a42655d82246e47bbeef78853c8434, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3715,7 +3715,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8946598592037642293, guid: a9a42655d82246e47bbeef78853c8434, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.39
+      value: 18.63
       objectReference: {fileID: 0}
     - target: {fileID: 8946598592037642293, guid: a9a42655d82246e47bbeef78853c8434, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4287,6 +4287,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1192902440}
   - component: {fileID: 1192902439}
+  - component: {fileID: 1192902441}
   m_Layer: 5
   m_Name: RodShopOverlay
   m_TagString: Untagged
@@ -4325,6 +4326,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1192902441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192902438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4251dee3321abaa408c4b682c3b8ef91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  input: {fileID: 664224618}
 --- !u!1001 &1203417103
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4662,6 +4676,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1262510135}
   - component: {fileID: 1262510134}
+  - component: {fileID: 1262510136}
   m_Layer: 5
   m_Name: BaitShopOverlay
   m_TagString: Untagged
@@ -4700,6 +4715,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1262510136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262510133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3550f5ff8a5e17a4abc0c01c4444cd60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  input: {fileID: 664224618}
 --- !u!4 &1312594025 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2776827119114853077, guid: a62543b43a9da5b44b1ffe278d9ed3b1, type: 3}

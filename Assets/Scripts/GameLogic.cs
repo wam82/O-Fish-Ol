@@ -8,6 +8,11 @@ using UnityEngine.UIElements;
 
 public class GameLogic : MonoBehaviour
 {
+    private bool m_inFishingArea = false;
+    public bool PlayerCanFish() => m_inFishingArea;
+    public bool DisallowFishing() => m_inFishingArea = false;
+    public bool AllowFishing() => m_inFishingArea = true;
+
     private bool m_shouldEscapeLoop = false;
 
     [SerializeField]
@@ -44,6 +49,14 @@ public class GameLogic : MonoBehaviour
     }
     public void BuyBaitLevel(int level) {
         m_baitLevel = Math.Max(level, MAX_LEVEL);
+    }
+
+    public void BuyItem(string item, int level) {
+        if (item.ToLower() == "rod") {
+            BuyRodLevel(level);
+        } else if (item.ToLower() == "bait") {
+            BuyBaitLevel(level);
+        }
     }
 
     public int GenerateFishingSequence() {
