@@ -40,18 +40,36 @@ public class GameLogic : MonoBehaviour
     private readonly int MAX_LEVEL = 3;
 
     public void BuyRodLevel(int level) {
+        if (m_rodLevel >= level) {
+            return;
+        }
+        if (level == 1 && m_playerMoney >= 100) {
+            m_playerMoney -= 100;
+        }
+        else if (level == 1 && m_playerMoney >= 250) {
+            m_playerMoney -= 250;
+        }
+        else if (level == 1 && m_playerMoney >= 500) {
+            m_playerMoney -= 500;
+        } else return;
         m_rodLevel = Math.Max(level, MAX_LEVEL);
+        Debug.Log(m_playerMoney);
     }
     public void BuyBaitLevel(int level) {
-        m_baitLevel = Math.Max(level, MAX_LEVEL);
-    }
-
-    public void BuyItem(string item, int level) {
-        if (item.ToLower() == "rod") {
-            BuyRodLevel(level);
-        } else if (item.ToLower() == "bait") {
-            BuyBaitLevel(level);
+        if (m_baitLevel >= level) {
+            return;
         }
+        if (level == 1 && m_playerMoney >= 50) {
+            m_playerMoney -= 50;
+        }
+        else if (level == 1 && m_playerMoney >= 90) {
+            m_playerMoney -= 90;
+        }
+        else if (level == 1 && m_playerMoney >= 270) {
+            m_playerMoney -= 270;
+        } else return;
+        m_baitLevel = Math.Max(level, MAX_LEVEL);
+        Debug.Log(m_playerMoney);
     }
 
     public int GenerateFishingSequence() {

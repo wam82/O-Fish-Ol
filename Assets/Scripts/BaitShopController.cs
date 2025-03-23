@@ -69,15 +69,15 @@ public class BaitShopController : MonoBehaviour
     {
         if (selectedIndex == 0)
         {
-            OnBuyFirst();
+            GameLogic.Instance.BuyBaitLevel(1);
         }
         else if (selectedIndex == 1)
         {
-            OnBuySecond();
+            GameLogic.Instance.BuyBaitLevel(2);
         }
         else if (selectedIndex == 2)
         {
-            OnBuyThird();
+            GameLogic.Instance.BuyBaitLevel(3);
         }
         else if (selectedIndex == 3)
         {
