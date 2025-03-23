@@ -10,8 +10,6 @@ public class GameLogic : MonoBehaviour
     [SerializeField]
     GameObject m_bait;
 
-    private float fightTime = 10f;
-
     public GameObject fishCaught = null;
 
     public void RegisterBait(GameObject bait) {
