@@ -18,7 +18,28 @@ public class RodShopController : MonoBehaviour
     private int selectedIndex = -1;
     private Button[] buyButtons;
 
-    private void Awake()
+    private void OnEnable()
+    {
+        _document = GetComponent<UIDocument>();
+        buyFirst = _document.rootVisualElement.Q<Button>("BuyObject1");
+        buySecond = _document.rootVisualElement.Q<Button>("BuyObject2");
+        buyThird = _document.rootVisualElement.Q<Button>("BuyObject3");
+        
+        exit = _document.rootVisualElement.Q<Button>("Exit");
+        
+        buyButtons = new Button[] { buyFirst, buySecond, buyThird, exit };
+
+        buyFirst.clicked += OnBuyFirst;
+        buySecond.clicked += OnBuySecond;
+        buyThird.clicked += OnBuyThird;
+        exit.clicked += OnExit;
+        
+        input.actions.FindActionMap("UI").Enable();
+        input.actions["Navigate"].performed += OnNavigate;
+        input.actions["Submit"].performed += OnSubmit;
+    }
+
+    private void Start()
     {
         _document = GetComponent<UIDocument>();
         buyFirst = _document.rootVisualElement.Q<Button>("BuyObject1");
@@ -101,6 +122,12 @@ public class RodShopController : MonoBehaviour
 
     private void OnExit()
     {
+        buyFirst.clicked -= OnBuyFirst;
+        buySecond.clicked -= OnBuySecond;
+        buyThird.clicked -= OnBuyThird;
+        exit.clicked -= OnExit;
+        input.actions["Navigate"].performed -= OnNavigate;
+        input.actions["Submit"].performed -= OnSubmit;
         selectedIndex = -1;
         _document.gameObject.SetActive(false);
         input.actions.FindActionMap("Boat").Enable();
