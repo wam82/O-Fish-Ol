@@ -103,8 +103,6 @@ public class BaitShopController : MonoBehaviour
     {
         selectedIndex = -1;
         _document.gameObject.SetActive(false);
-        Debug.Log(input.actions.FindActionMap("Boat").enabled);
         input.actions.FindActionMap("Boat").Enable();
-        Debug.Log(input.actions.FindActionMap("Boat").enabled);
     }
 }

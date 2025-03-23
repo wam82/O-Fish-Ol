@@ -82,7 +82,7 @@ public class BaitThrower : MonoBehaviour
         }
         
         baitObject.transform.position = endPosition;
-        yield return new WaitForSeconds(0.5f);
+        GameLogic.Instance.BaitReeled();
         Destroy(ropeObject);
         Destroy(baitObject);
     }
@@ -100,7 +100,6 @@ public class BaitThrower : MonoBehaviour
 
             Vector3 diff = endPosition - startPosition;
             float h = Mathf.Log10(-diff.y);
-            Debug.Log(h);
 
             float x = Mathf.Lerp(startPosition.x, endPosition.x, t);
             float z = Mathf.Lerp(startPosition.z, endPosition.z, t);
@@ -115,18 +114,10 @@ public class BaitThrower : MonoBehaviour
 
             elapsedTime += Time.deltaTime;
             yield return null;
-
-            // float t = elapsedTime / reelDuration;
-            // if (GameLogic.Instance.fishCaught)
-            //     GameLogic.Instance.fishCaught.transform.parent = baitObject.transform;
-            
-            // baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
-            // elapsedTime += Time.deltaTime;
-            // yield return null;
         }
         
         baitObject.transform.position = endPosition;
-        //yield return new WaitForSeconds(0.1f);
+        GameLogic.Instance.BaitReeled();
         Destroy(ropeObject);
         Destroy(baitObject);
     }
