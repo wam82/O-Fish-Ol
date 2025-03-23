@@ -25,9 +25,6 @@ public class InteractionCollider : MonoBehaviour
     {      
         if (other.transform.CompareTag("Player")) {
             m_textInteraction.enabled = true;
-            GameLogic.Instance.BuyRodLevel(999);
-            GameLogic.Instance.BuyBaitLevel(999);
-            GameLogic.Instance.InitiateFishingLoop();
         }
     }
 

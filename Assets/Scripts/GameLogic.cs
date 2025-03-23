@@ -151,12 +151,12 @@ public class GameLogic : MonoBehaviour
         m_rootVisualelement = m_gameOverlay.rootVisualElement;
 
         // Main menu
-        m_playButton = m_rootVisualelement.Q<Button>("play");
+        m_playButton = m_rootVisualelement.Q<Button>("PlayButton");
         m_playButton.clicked += () => {
             m_view.MoveCamera();
             m_gameOverlay.rootVisualElement.style.display = DisplayStyle.None;
         };
-        m_playButton = m_rootVisualelement.Q<Button>("exit");
+        m_playButton = m_rootVisualelement.Q<Button>("ExitButton");
         m_playButton.clicked += () => Application.Quit();
 
     }
