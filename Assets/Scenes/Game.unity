@@ -2038,6 +2038,8 @@ MonoBehaviour:
   - {fileID: 9182536382435919545, guid: 108377dbb43ceb74d9318f299f6240b8, type: 3}
   - {fileID: 6078296065526719046, guid: f17022fa01c74044a9ea08adc2a066ca, type: 3}
   FISH_SPEED: 0.1
+  m_view: {fileID: 915520927}
+  m_gameOverlay: {fileID: 1501238183}
 --- !u!4 &591445903
 Transform:
   m_ObjectHideFlags: 0
