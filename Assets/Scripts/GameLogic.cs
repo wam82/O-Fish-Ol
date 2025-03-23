@@ -135,13 +135,13 @@ public class GameLogic : MonoBehaviour
             if (previousFish != null) {
                 Destroy(previousFish);
             }
-            previousFish = currentFish;
-            fishCaught = currentFish;
 
             if (m_shouldEscapeLoop || m_bait == null) {
                 Destroy(currentFish);
                 yield break;
             }
+            previousFish = currentFish;
+            fishCaught = currentFish;
             currentFish.transform.position = m_bait.transform.position;
             ++fishIndex;
         }
