@@ -8,6 +8,11 @@ using UnityEngine.UIElements;
 
 public class GameLogic : MonoBehaviour
 {
+    private bool m_inFishingArea = false;
+    public bool PlayerCanFish() => m_inFishingArea;
+    public bool DisallowFishing() => m_inFishingArea = false;
+    public bool AllowFishing() => m_inFishingArea = true;
+
     private bool m_shouldEscapeLoop = false;
 
     [SerializeField]
