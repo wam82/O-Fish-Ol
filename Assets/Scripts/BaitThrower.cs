@@ -120,6 +120,7 @@ public class BaitThrower : MonoBehaviour
         GameLogic.Instance.BaitReeled();
         Destroy(ropeObject);
         Destroy(baitObject);
+        GameLogic.Instance.SellAllFishesForMoney();
     }
     
     private void Awake()

@@ -109,8 +109,6 @@ public class GameLogic : MonoBehaviour
     }
 
     public void InitiateFishingLoop() {
-        BuyRodLevel(99);
-        BuyBaitLevel(99);
         StartCoroutine(QueueFishingSequence());
     }
 
