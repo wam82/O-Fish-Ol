@@ -7,6 +7,8 @@ using UnityEngine.UIElements;
 
 public class GameLogic : MonoBehaviour
 {
+    private bool m_shouldEscapeLoop = false;
+
     [SerializeField]
     GameObject m_bait;
 
@@ -78,7 +80,12 @@ public class GameLogic : MonoBehaviour
     [SerializeField]
     private float FISH_SPEED = 4;
 
+    public void EscapeLoop () {
+        m_shouldEscapeLoop = true;
+    }
+
     private IEnumerator QueueFishingSequence() {
+        m_shouldEscapeLoop = false;
         int fishIndex = 0;
         int maxFishes = GenerateFishingSequence();
 
@@ -88,8 +95,21 @@ public class GameLogic : MonoBehaviour
             int wait = GenerateInitialWaitTime();
             yield return new WaitForSeconds(wait);
 
+            if (m_shouldEscapeLoop) {
+                if (previousFish != null) {
+                    Destroy(previousFish);
+                }
+                yield break;
+            }
+
             GameObject nextFish = m_orderedFishes[fishIndex];
             Vector3 position = PickRandomSpawnPoint();
+            if (m_shouldEscapeLoop || m_bait == null) {
+                if (previousFish != null) {
+                    Destroy(previousFish);
+                }
+                yield break;
+            }
             Vector3 ds = m_bait.transform.position - position;
             Vector3 direction = new Vector3(ds.x, 0, ds.z).normalized;
             float distance = direction.magnitude;
@@ -104,6 +124,10 @@ public class GameLogic : MonoBehaviour
             float timeSince = 0;
 
             while (timeSince < t) {
+                if (m_shouldEscapeLoop) {
+                    Destroy(currentFish);
+                    yield break;
+                }
                 timeSince += Time.deltaTime;
                 currentFish.transform.position = Vector3.Lerp(initialPos, endPos, timeSince/t);
                 yield return null;
@@ -114,9 +138,9 @@ public class GameLogic : MonoBehaviour
             previousFish = currentFish;
             fishCaught = currentFish;
 
-            if (m_bait == null)
-            {
-                Debug.LogWarning("Bait is null");
+            if (m_shouldEscapeLoop || m_bait == null) {
+                Destroy(currentFish);
+                yield break;
             }
             currentFish.transform.position = m_bait.transform.position;
             ++fishIndex;
