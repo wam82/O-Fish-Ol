@@ -18,6 +18,11 @@ public class GameLogic : MonoBehaviour
         m_bait = bait;
     }
 
+    public void BaitReeled() {
+        m_bait = null;
+        m_shouldEscapeLoop = true;
+    }
+
     [SerializeField]
     private Transform[] m_spawners;
 
@@ -93,6 +98,14 @@ public class GameLogic : MonoBehaviour
 
         while (fishIndex < maxFishes) {
             int wait = GenerateInitialWaitTime();
+
+            if (m_shouldEscapeLoop) {
+                if (previousFish != null) {
+                    Destroy(previousFish);
+                }
+                yield break;
+            }
+            
             yield return new WaitForSeconds(wait);
 
             if (m_shouldEscapeLoop) {
