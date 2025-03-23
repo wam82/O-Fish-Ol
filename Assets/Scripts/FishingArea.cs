@@ -9,6 +9,7 @@ public class FishingArea : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {      
         if (other.transform.CompareTag("Player")) {
+            GameLogic.Instance.AllowFishing();
             mainCamera.MoveCamera();
         }
     }
@@ -16,6 +17,7 @@ public class FishingArea : MonoBehaviour
     void OnTriggerExit(Collider other)
     {      
         if (other.transform.CompareTag("Player")) {
+            GameLogic.Instance.DisallowFishing();
             mainCamera.MoveCamera();
         }
     }

@@ -2286,6 +2286,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3845098220271134016, guid: 2362a2325dd7801479a0efc1e9580178, type: 3}
+      propertyPath: fishingArea
+      value: 
+      objectReference: {fileID: 1747458442}
     - target: {fileID: 4027419394890341254, guid: 2362a2325dd7801479a0efc1e9580178, type: 3}
       propertyPath: cameraTransform
       value: 

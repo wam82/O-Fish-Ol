@@ -6,12 +6,18 @@ using UnityEngine.InputSystem;
 
 public class CharacterInput : MonoBehaviour
 {
+    [SerializeField] private Transform fishingArea;
     private PlayerInput input;
     private Character character;
     private FishingRod fishingRod;
     private bool currentlyFishing = false;
     private bool lineCasted = false;
 
+    public void ConfirmFishing()
+    {
+        transform.rotation = Quaternion.LookRotation(Vector3.right);
+    }
+    
     public void OnMove(InputAction.CallbackContext context)
     {
         if (character != null)
@@ -44,8 +50,9 @@ public class CharacterInput : MonoBehaviour
                 // fishingRod.SetFishingState(lineCasted);
             }
             
-            if (character != null && !currentlyFishing)
+            if (character != null && !currentlyFishing && GameLogic.Instance.PlayerCanFish())
             {
+                ConfirmFishing();
                 character.ActivateFishing();
                 currentlyFishing = true;
                 character.SetFishingState(currentlyFishing);
