@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -65,7 +66,7 @@ public class GameLogic : MonoBehaviour
 
     public int GenerateInitialWaitTime() {
         if (m_baitLevel == 0) {
-            return UnityEngine.Random.Range(10, 16); // 15 +- 5
+            return UnityEngine.Random.Range(10, 21); // 15 +- 5
         }
         if (m_baitLevel == 1) {
             return UnityEngine.Random.Range(10, 15); // 12 +- 2
@@ -89,7 +90,12 @@ public class GameLogic : MonoBehaviour
         m_shouldEscapeLoop = true;
     }
 
+    private int m_lastFishSequence;
+    private int m_playerMoney = 0;
+    public int GetPlayerMoney() => m_playerMoney;
+
     private IEnumerator QueueFishingSequence() {
+        m_lastFishSequence = 0;
         m_shouldEscapeLoop = false;
         int fishIndex = 0;
         int maxFishes = GenerateFishingSequence();
@@ -157,14 +163,15 @@ public class GameLogic : MonoBehaviour
             fishCaught = currentFish;
             currentFish.transform.position = m_bait.transform.position;
             ++fishIndex;
+            ++m_lastFishSequence;
         }
 
         m_bait = null;
     }
 
     // 13 25 50 100 $ (fishes 1,2,3,4)
-    public int MoneyGainedFromCatch(int fishes) {
-        return 100 << (4 - fishes);
+    public void SellAllFishesForMoney() {
+        m_playerMoney += 100 << (4 - m_lastFishSequence);
     }
 
     public static GameLogic Instance { get; private set; }
