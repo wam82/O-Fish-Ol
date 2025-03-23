@@ -46,6 +46,14 @@ public class GameLogic : MonoBehaviour
         m_baitLevel = Math.Max(level, MAX_LEVEL);
     }
 
+    public void BuyItem(string item, int level) {
+        if (item.ToLower() == "rod") {
+            BuyRodLevel(level);
+        } else if (item.ToLower() == "bait") {
+            BuyBaitLevel(level);
+        }
+    }
+
     public int GenerateFishingSequence() {
         // bait
         // 0, 1, 2, 3
