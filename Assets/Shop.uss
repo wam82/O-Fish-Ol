@@ -1,0 +1,34 @@
+.selected {
+}
+
+.button {
+    -unity-font: url("project://database/Assets/UI/Bunaken_Underwater.ttf?fileID=12800000&guid=adf0e3f0b2443c647a26e06af454cc0d&type=3#Bunaken_Underwater");
+    -unity-font-definition: initial;
+    -unity-font-style: bold;
+    font-size: 25px;
+    background-image: url("project://database/Assets/UI/Image1.png?fileID=2800000&guid=55de16c6e822c4745be6e88853b76fe0&type=3#Image1");
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.exit {
+    -unity-font: url("project://database/Assets/UI/Bunaken_Underwater.ttf?fileID=12800000&guid=adf0e3f0b2443c647a26e06af454cc0d&type=3#Bunaken_Underwater");
+    -unity-font-definition: initial;
+    font-size: 25px;
+    -unity-font-style: bold;
+    background-image: url("project://database/Assets/UI/GIU%20AMA%20025-11.jpg?fileID=2800000&guid=aba7ec4713eff034cbed00818b1f0a56&type=3#GIU AMA 025-11");
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.description {
+    -unity-font: url("project://database/Assets/UI/Bunaken_Underwater.ttf?fileID=12800000&guid=adf0e3f0b2443c647a26e06af454cc0d&type=3#Bunaken_Underwater");
+    -unity-font-definition: initial;
+    -unity-font-style: bold;
+    font-size: 25px;
+    color: rgb(236, 227, 59);
+}
