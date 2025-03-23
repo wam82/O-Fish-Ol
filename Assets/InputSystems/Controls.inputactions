@@ -65,7 +65,7 @@
                 },
                 {
                     "name": "2D Vector",
-                    "id": "6ad5aada-5b6b-43f5-9780-c0f53fc91d98",
+                    "id": "db62c4eb-f09b-4822-9d39-6f8a09e32ab2",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
@@ -76,7 +76,7 @@
                 },
                 {
                     "name": "up",
-                    "id": "5c98753e-0cfe-4e17-8d96-70369f01c192",
+                    "id": "91f801ef-745b-4918-a2a5-06e6740fe112",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
@@ -87,7 +87,7 @@
                 },
                 {
                     "name": "down",
-                    "id": "b160eda2-6fd3-4ad8-b636-883a75534dd5",
+                    "id": "6d00fd89-c68d-457e-8e3d-22b869580f29",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
@@ -98,7 +98,7 @@
                 },
                 {
                     "name": "left",
-                    "id": "cb3358a8-a117-4723-a910-a0153efaee11",
+                    "id": "e3efbdd1-d68b-41e4-bb5e-1c3fa75c1892",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
@@ -109,11 +109,11 @@
                 },
                 {
                     "name": "right",
-                    "id": "c161a08b-4490-40da-a69c-c535397e81e1",
+                    "id": "d61654a8-3d1a-4721-ade7-c25f8e229e02",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
+                    "groups": "",
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -131,7 +131,7 @@
                 },
                 {
                     "name": "2D Vector",
-                    "id": "d015d9f8-9647-4e50-8965-9c876f522c00",
+                    "id": "bed58e96-482f-4b83-826b-f1e1c0c24f05",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
@@ -142,7 +142,7 @@
                 },
                 {
                     "name": "up",
-                    "id": "d45f2771-72c8-4cc5-ae39-b899eda31b87",
+                    "id": "6f148ca0-19be-45a7-8c7f-a4b9c7553cf4",
                     "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
@@ -153,7 +153,7 @@
                 },
                 {
                     "name": "down",
-                    "id": "7c2de715-6020-4c39-8e95-82ada6720708",
+                    "id": "73dc1473-74ff-447c-82ab-d1834fce4a80",
                     "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
@@ -164,18 +164,18 @@
                 },
                 {
                     "name": "left",
-                    "id": "7e014ee5-0d94-425d-9f11-45ba74bf2702",
+                    "id": "e48ff5f8-45c3-4f75-b9e9-268ce4607207",
                     "path": "<Keyboard>/leftArrow",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
+                    "groups": "",
                     "action": "Tilt",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "right",
-                    "id": "f1475761-ab96-4b75-9ce5-c0335f331c8f",
+                    "id": "26a74bc4-30fc-4485-b963-5deebb2e37fe",
                     "path": "<Keyboard>/rightArrow",
                     "interactions": "",
                     "processors": "",
@@ -197,7 +197,7 @@
                 },
                 {
                     "name": "",
-                    "id": "4a0b33fa-0de6-416a-9230-f98452c8a09e",
+                    "id": "15db67cf-0462-44f0-951a-8d10537f0d62",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
@@ -219,11 +219,11 @@
                 },
                 {
                     "name": "",
-                    "id": "4749b280-ef43-4460-9d77-d1f042bf67b7",
+                    "id": "52029f94-945a-4a65-b0eb-bed0f2c6e37e",
                     "path": "<Keyboard>/leftShift",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "CancelFishing",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -241,11 +241,11 @@
                 },
                 {
                     "name": "",
-                    "id": "a169be66-1709-4386-bbfb-c13be69e3d8d",
-                    "path": "<Keyboard>/e",
+                    "id": "d2b43020-3c7c-4211-97e3-c1d2f7121e3d",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "ReelFish",
                     "isComposite": false,
                     "isPartOfComposite": false
