@@ -1,4 +1,5 @@
 .selected {
+    scale: 1.1 1.1;
 }
 
 .button {
