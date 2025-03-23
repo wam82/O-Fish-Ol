@@ -969,7 +969,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 478722562}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2461,7 +2461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e50ec9e43dfff5458485f425fd44997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_textInteraction: {fileID: 478722563}
+  mainCamera: {fileID: 0}
 --- !u!65 &757759240
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2934,7 +2934,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e50ec9e43dfff5458485f425fd44997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_textInteraction: {fileID: 1965087296}
+  mainCamera: {fileID: 0}
 --- !u!65 &885267534
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3038,6 +3038,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aea05ea11fc6108419c9445139b5f8e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fishingTextRenderer: {fileID: 743288074}
   character: {fileID: 664224616}
   moveTime: 1.5
   angle: 50
@@ -4841,7 +4842,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1965087295}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
