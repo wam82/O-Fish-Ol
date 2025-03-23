@@ -39,6 +39,8 @@ public class BaitThrower : MonoBehaviour
         if (baitRigidBody != null)
         {
             baitRigidBody.AddForce(transform.forward * initialForce, ForceMode.Impulse);
+            GameLogic.Instance.RegisterBait(baitObject);
+            GameLogic.Instance.InitiateFishingLoop();
         }
     }
 
@@ -93,6 +95,8 @@ public class BaitThrower : MonoBehaviour
         while (elapsedTime < reelDuration)
         {
             float t = elapsedTime / reelDuration;
+            if (GameLogic.Instance.fishCaught)
+                GameLogic.Instance.fishCaught.transform.parent = baitObject.transform;
             
             baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
             elapsedTime += Time.deltaTime;

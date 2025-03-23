@@ -12,7 +12,7 @@ public class InteractionCollider : MonoBehaviour
     {
         var renderer = GetComponent<MeshRenderer>();
         renderer.enabled = false;
-        // m_textInteraction.enabled = false;
+        //m_textInteraction.enabled = false;
     }
 
     // Update is called once per frame

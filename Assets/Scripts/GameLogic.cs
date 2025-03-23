@@ -10,6 +10,8 @@ public class GameLogic : MonoBehaviour
     [SerializeField]
     GameObject m_bait;
 
+    public GameObject fishCaught = null;
+
     public void RegisterBait(GameObject bait) {
         m_bait = bait;
     }
@@ -75,7 +77,6 @@ public class GameLogic : MonoBehaviour
     private float FISH_SPEED = 4;
 
     private IEnumerator QueueFishingSequence() {
-
         int fishIndex = 0;
         int maxFishes = GenerateFishingSequence();
 
@@ -109,15 +110,12 @@ public class GameLogic : MonoBehaviour
                 Destroy(previousFish);
             }
             previousFish = currentFish;
+            fishCaught = currentFish;
             currentFish.transform.position = m_bait.transform.position;
             ++fishIndex;
         }
 
-
-    
-        // Make him fight
-
-
+        m_bait = null;
     }
 
     // 13 25 50 100 $ (fishes 1,2,3,4)
@@ -136,29 +134,8 @@ public class GameLogic : MonoBehaviour
         }
     }
 
-    [SerializeField]
-    private CameraController m_view;
-
-    [SerializeField]
-    private UIDocument m_gameOverlay;
-
-    private VisualElement m_rootVisualelement;
-
-    private Button m_playButton;
-
     void Start()
     {
-        m_rootVisualelement = m_gameOverlay.rootVisualElement;
-
-        // Main menu
-        m_playButton = m_rootVisualelement.Q<Button>("PlayButton");
-        m_playButton.clicked += () => {
-            m_view.MoveCamera();
-            m_gameOverlay.rootVisualElement.style.display = DisplayStyle.None;
-        };
-        m_playButton = m_rootVisualelement.Q<Button>("ExitButton");
-        m_playButton.clicked += () => Application.Quit();
-
     }
 
     // Update is called once per frame
