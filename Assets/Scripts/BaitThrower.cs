@@ -90,23 +90,43 @@ public class BaitThrower : MonoBehaviour
     private IEnumerator ReelBait()
     {
         GameLogic.Instance.EscapeLoop();
-        Vector3 startPosition = baitObject.transform.position;
-        Vector3 endPosition = rodTop.position;
+        Vector3 startPosition = rodTop.position;
+        Vector3 endPosition = baitObject.transform.position;
         float elapsedTime = 0f;
 
         while (elapsedTime < reelDuration)
         {
-            float t = elapsedTime / reelDuration;
+            float t = (reelDuration - elapsedTime) / reelDuration;
+
+            Vector3 diff = endPosition - startPosition;
+            float h = Mathf.Log10(-diff.y);
+            Debug.Log(h);
+
+            float x = Mathf.Lerp(startPosition.x, endPosition.x, t);
+            float z = Mathf.Lerp(startPosition.z, endPosition.z, t);
+            float y = endPosition.y + Mathf.Pow(10, -(2 * t - h));
+
+            Vector3 curvedPosition = new Vector3(x, y, z);
+
             if (GameLogic.Instance.fishCaught)
                 GameLogic.Instance.fishCaught.transform.parent = baitObject.transform;
-            
-            baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
+
+            baitObject.transform.position = curvedPosition;
+
             elapsedTime += Time.deltaTime;
             yield return null;
+
+            // float t = elapsedTime / reelDuration;
+            // if (GameLogic.Instance.fishCaught)
+            //     GameLogic.Instance.fishCaught.transform.parent = baitObject.transform;
+            
+            // baitObject.transform.position = Vector3.Slerp(startPosition, endPosition, t);
+            // elapsedTime += Time.deltaTime;
+            // yield return null;
         }
         
         baitObject.transform.position = endPosition;
-        yield return new WaitForSeconds(0.5f);
+        //yield return new WaitForSeconds(0.1f);
         Destroy(ropeObject);
         Destroy(baitObject);
     }
