@@ -39,7 +39,7 @@ public class FishAgent : MonoBehaviour
 
         switch (targetFish) {
             case true :
-                movements = movements.Where(m => m is FollowPath || m is LookWhereYouAreGoing || m is Avoid).ToArray(); 
+                movements = movements.Where(m => m is FollowPath || m is LookWhereYouAreGoing).ToArray(); 
                 break; 
             case false :
                 movements = movements.Where(m => m is Wander || m is LookWhereYouAreGoing || m is Avoid).ToArray(); 

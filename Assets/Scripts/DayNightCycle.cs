@@ -5,28 +5,26 @@ using UnityEngine;
 
 public class DayNightCycle : MonoBehaviour
 {
-     [Header("Day-Night Cycle Settings")]
-    public float cycleDuration = 0.5f * 60f; 
+    [Header("Day-Night Cycle Settings")]
+    public float cycleDuration; 
     private float omega;
     private float timeProgress;
 
     [Header("Lighting Settings")]
     public Color dayColor = new Color(1f, 0.95f, 0.84f);
     public Color nightColor = new Color(0.2f, 0.2f, 0.5f);
-    public float dayIntensity = 1f;
-    public float nightIntensity = 0.2f;
-    public float sunAngle = 30f;
+    public float dayIntensity;
+    public float nightIntensity;
+    public float sunAngle;
 
     [Header("Lights")]
     public Light sunLight;
     public Light moonLight;
 
     [Header("Wave param")]
-    public float k = 10f;
-    public float a = 0f;
-    public float pulseFrequency = 1f;
-
-    private float timer = 0;
+    public float k;
+    public float a;
+    public float pulseFrequency;
 
     void Start() {
         omega = 360f / cycleDuration; 

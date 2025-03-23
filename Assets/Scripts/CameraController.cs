@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 
 public class CameraController : MonoBehaviour
 {
+    public Character character;
     public float moveTime = 1.5f;
     public float angle = 50f;
     public float yAngle = 5f;
@@ -40,6 +41,7 @@ public class CameraController : MonoBehaviour
                 transform.position = fishingView ? boatPosition : fishingPosition;
                 fishingView = !fishingView;
                 isMoving = false;
+                character.locked = false;
             }
         }
     }
