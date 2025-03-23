@@ -10,6 +10,8 @@ public class GameLogic : MonoBehaviour
     [SerializeField]
     GameObject m_bait;
 
+    private float fightTime = 10f;
+
     public GameObject fishCaught = null;
 
     public void RegisterBait(GameObject bait) {
@@ -70,6 +72,8 @@ public class GameLogic : MonoBehaviour
     }
 
     public void InitiateFishingLoop() {
+        BuyRodLevel(99);
+        BuyBaitLevel(99);
         StartCoroutine(QueueFishingSequence());
     }
 
@@ -111,6 +115,11 @@ public class GameLogic : MonoBehaviour
             }
             previousFish = currentFish;
             fishCaught = currentFish;
+
+            if (m_bait == null)
+            {
+                Debug.LogWarning("Bait is null");
+            }
             currentFish.transform.position = m_bait.transform.position;
             ++fishIndex;
         }
