@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 
 public class CameraController : MonoBehaviour
 {
+    [SerializeField] private MeshRenderer fishingTextRenderer;
     public Character character;
     public float moveTime = 1.5f;
     public float angle = 50f;
@@ -14,7 +15,7 @@ public class CameraController : MonoBehaviour
     private bool fishingView;
     private bool isMoving;
     private float timer;
-
+    
     void Start() {
         fishingView = true;
         isMoving = false;
@@ -31,10 +32,12 @@ public class CameraController : MonoBehaviour
             if(fishingView) {
                 transform.position = Vector3.Lerp(fishingPosition, boatPosition, t);
                 transform.rotation = Quaternion.Euler(50f, Mathf.Lerp(yAngle, 0f, t), 0f);
+                fishingTextRenderer.enabled = true;
             }
             else {
                 transform.position = Vector3.Lerp(boatPosition, fishingPosition, t);
                 transform.rotation = Quaternion.Euler(50f, Mathf.Lerp(0f, yAngle, t), 0f);
+                fishingTextRenderer.enabled = false;
             }
 
             if(timer >= moveTime) {

@@ -19,8 +19,6 @@ public class WaterBehaviour : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Bait")) {
-            Debug.Log("test");
-            //collision.gameObject.GetComponent<Rigidbody>().isKinematic = true;
             collision.gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
             GameLogic.Instance.RegisterBait(collision.gameObject);
             GameLogic.Instance.InitiateFishingLoop();
