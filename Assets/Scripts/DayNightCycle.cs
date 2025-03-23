@@ -26,8 +26,6 @@ public class DayNightCycle : MonoBehaviour
     public float a = 0f;
     public float pulseFrequency = 1f;
 
-    private float timer = 0;
-
     void Start() {
         omega = 360f / cycleDuration; 
         if (sunLight == null)

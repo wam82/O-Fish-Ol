@@ -21,6 +21,7 @@ public class Character : MonoBehaviour
     private Animator animator;
     private Vector2 inputVector = Vector2.zero;
     private bool currentlyFishing = false;
+    public bool locked = true;
     
     public void SetFishingState(bool fishingState)
     {
@@ -39,7 +40,10 @@ public class Character : MonoBehaviour
 
     public void ActivateFishing()
     {
-        animator.SetBool(IsFishing, true);
+        if (!locked)
+        {
+            animator.SetBool(IsFishing, true);
+        }
     }
 
     public void DeactivateFishing()
@@ -49,8 +53,11 @@ public class Character : MonoBehaviour
     
     public void SetInputVector(Vector2 inputVector)
     {
-        this.inputVector = inputVector;
-        animator.SetBool(IsWalking, inputVector.sqrMagnitude > 0.1f);
+        if (!locked)
+        {
+            this.inputVector = inputVector;
+            animator.SetBool(IsWalking, inputVector.sqrMagnitude > 0.1f);
+        }
     }
 
     private void Awake()
@@ -66,7 +73,7 @@ public class Character : MonoBehaviour
             return;
         }
 
-        if (currentlyFishing)
+        if (currentlyFishing || locked)
         {
             return;
         }

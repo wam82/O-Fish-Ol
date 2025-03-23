@@ -1,9 +1,16 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/whatever.uss?fileID=7433441132597879392&amp;guid=0f8487fdc1e4d304ea83b2f80ee5904f&amp;type=3#whatever" />
-    <ui:VisualElement style="flex-grow: 1; position: relative;">
-        <ui:VisualElement style="flex-grow: 1; top: auto; width: 25%; justify-content: center; align-self: center;">
-            <ui:Button text="Play" parse-escape-sequences="true" display-tooltip-when-elided="true" name="play" />
-            <ui:Button text="Exit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="exit" style="margin-top: 6px;" />
+    <ui:VisualElement name="Container" style="flex-grow: 1; flex-direction: column; align-items: stretch;">
+        <ui:VisualElement name="TitleContainer" style="flex-grow: 1; align-items: stretch; align-self: stretch; flex-direction: column; height: auto; min-height: auto; max-height: 50%;">
+            <ui:Label tabindex="-1" text="O-Fish-Ol&apos;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" style="-unity-font-definition: initial; -unity-font: url(&quot;project://database/Assets/UI/Bunaken_Underwater.ttf?fileID=12800000&amp;guid=adf0e3f0b2443c647a26e06af454cc0d&amp;type=3#Bunaken_Underwater&quot;); font-size: 110px; color: rgb(209, 184, 68); -unity-font-style: bold-and-italic; -unity-text-align: upper-center; padding-bottom: 0;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="ButtonContainer" style="flex-grow: 1; min-height: 50%; justify-content: flex-end;">
+            <ui:VisualElement name="MainButtons" style="flex-grow: 1; align-items: center;">
+                <ui:Button text="Play" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PlayButton" style="background-image: url(&quot;project://database/Assets/UI/Image1.png?fileID=2800000&amp;guid=55de16c6e822c4745be6e88853b76fe0&amp;type=3#Image1&quot;); background-color: rgba(188, 188, 188, 0); padding-top: 20px; padding-right: 40px; padding-bottom: 20px; padding-left: 40px; margin-top: 20px; margin-right: 40px; margin-bottom: 20px; margin-left: 40px; height: 40%; width: 50%; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; -unity-font: url(&quot;project://database/Assets/UI/Bunaken_Underwater.ttf?fileID=12800000&amp;guid=adf0e3f0b2443c647a26e06af454cc0d&amp;type=3#Bunaken_Underwater&quot;); -unity-font-definition: initial; -unity-font-style: bold; font-size: 75px; border-top-left-radius: 30px; border-top-right-radius: 30px; border-bottom-right-radius: 30px; border-bottom-left-radius: 30px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ExitContainer" style="flex-grow: 1; max-height: 20%; align-items: center; flex-direction: row; justify-content: flex-end;">
+                <ui:Button text="Exit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ExitButton" style="background-image: url(&quot;project://database/Assets/UI/Image1.png?fileID=2800000&amp;guid=55de16c6e822c4745be6e88853b76fe0&amp;type=3#Image1&quot;); -unity-font-style: bold; -unity-font-definition: initial; -unity-font: url(&quot;project://database/Assets/UI/Bunaken_Underwater.ttf?fileID=12800000&amp;guid=adf0e3f0b2443c647a26e06af454cc0d&amp;type=3#Bunaken_Underwater&quot;); font-size: 40px; border-top-left-radius: 15px; border-top-right-radius: 15px; border-bottom-right-radius: 15px; border-bottom-left-radius: 15px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-color: rgba(188, 188, 188, 0); margin-top: 10px; margin-right: 20px; margin-bottom: 10px; margin-left: 20px; padding-top: 15px; padding-right: 20px; padding-bottom: 15px; padding-left: 20px;" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
